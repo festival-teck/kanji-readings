@@ -2,7 +2,7 @@
 """Build the deployable static site from /home/claude/yomikata.html (source of truth).
 Output: /home/claude/site-build/dist  (config at top)."""
 import re, os, shutil, json, html
-SITE   = os.environ.get("SITE_URL","https://kanji.labfond.com")   # <-- change if the subdomain differs
+SITE   = os.environ.get("SITE_URL","https://kanjireadings.labfond.com")   # <-- change if the subdomain differs
 HUB    = "https://labfond.com/"
 FORM   = "https://docs.google.com/forms/d/1ul9e318yHhixHOjYTOZlA2eYhhNiN5sS4JxnIKr2HPA/"
 OPER   = "FD"

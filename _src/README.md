@@ -2,7 +2,7 @@
 
 1. `dist/` の中身を、新しいGitHubリポジトリ（例: festival-teck/kanji-readings）のルートにpush
 2. GitHub Pages を有効化し、Cloudflareで `kanji.labfond.com`（別名にする場合は下記）をCNAME設定
-3. Search Console に sitemap（`https://kanji.labfond.com/sitemap.xml`）を送信
+3. Search Console に sitemap（`https://kanjireadings.labfond.com/sitemap.xml`）を送信
 4. labfond-hub の index.html にツールカードを追加
 
 ## ドメインを変える場合
