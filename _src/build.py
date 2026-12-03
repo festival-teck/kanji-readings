@@ -85,6 +85,9 @@ def head(title, desc, path, og, extra_ld, robots="index,follow"):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GK0SS0BLJ9"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-GK0SS0BLJ9');</script>
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc,quote=True)}">
 <meta name="robots" content="{robots}">
@@ -186,7 +189,7 @@ priv_body=f'''<div class="wrap"><header><p class="brand"><a href="/">Kanji Readi
 <h2>Information we collect</h2>
 <p>The quiz runs in your browser. Your answers and scores are not sent to a server and are not stored. We do not ask you to create an account or enter personal information.</p>
 <h2>Cookies and advertising</h2>
-<p>We may show ads served by third-party vendors, including Google AdSense. These vendors may use cookies to serve ads based on your visits to this and other websites. Google's use of advertising cookies enables it and its partners to serve ads based on your visit to this site and other sites on the Internet. You can opt out of personalised advertising in <a href="https://adssettings.google.com/" rel="noopener">Google's Ads Settings</a>, or learn more at <a href="https://policies.google.com/technologies/ads" rel="noopener">Google's advertising policies</a>.</p>
+<p>We may show ads served by third-party vendors, including Google AdSense. These vendors may use cookies to serve ads based on your visits to this and other websites. Google's use of advertising cookies enables it and its partners to serve ads based on your visit to this site and other sites on the Internet. You can opt out of personalised advertising in <a href="https://adssettings.google.com/" rel="noopener">Google's Ads Settings</a>, You can also opt out of a third-party vendor's use of cookies for personalised advertising by visiting <a href="https://optout.aboutads.info/" rel="noopener">www.aboutads.info</a>. Learn more at <a href="https://policies.google.com/technologies/ads" rel="noopener">Google's advertising policies</a>.</p>
 <h2>Access analysis</h2>
 <p>We may use an access analysis tool, such as Google Analytics, to understand how the site is used. It collects data through cookies in an anonymous form that does not identify individuals. You can refuse this by disabling cookies in your browser settings.</p>
 <h2>Fonts</h2>
