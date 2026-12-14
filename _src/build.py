@@ -78,6 +78,8 @@ meta.sort(key=lambda m:-m["n"]) if False else None
 KM = {m["id"]:m for m in meta}
 
 LOGO = "読"
+ADSENSE = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8669900012623128" crossorigin="anonymous"></script>'
+
 def head(title, desc, path, og, extra_ld, robots="index,follow"):
     url = SITE+path
     return f'''<!doctype html>
@@ -88,6 +90,7 @@ def head(title, desc, path, og, extra_ld, robots="index,follow"):
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-GK0SS0BLJ9"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-GK0SS0BLJ9');</script>
+{"" if "noindex" in robots else ADSENSE}
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc,quote=True)}">
 <meta name="robots" content="{robots}">
