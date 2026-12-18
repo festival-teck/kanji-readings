@@ -228,7 +228,19 @@ const PAGE=window.PAGE||{kanji:null,url:""};
 const SLUG={"sei": "sei-life", "ka": "ka-down", "mei": "mei-bright", "jou": "jou-up", "bun": "bun-part", "juu": "juu-heavy", "kyou": "kyou-strong", "kou": "kou-go", "go": "go-after", "jo": "jo-woman", "haku": "haku-white", "dai": "dai-big", "nichi": "nichi-day", "jin": "jin-person", "kaku": "kaku-corner"};
 let cur=PAGE.kanji?K.find(x=>x.id===PAGE.kanji):null, mode=cur?"this":"all";
 const $=id=>document.getElementById(id);
-$("index").innerHTML=K.map(x=>`<a href="/kanji/${SLUG[x.id]}/" id="idx-${x.id}" lang="en" aria-label="${x.k}, ${x.gloss}: ${x.on.length+x.kun.length} readings"${cur&&cur===x?' aria-current="page"':""}><span lang="ja">${x.k}</span><small>${x.on.length+x.kun.length} readings</small></a>`).join("");
+$("index").innerHTML=K.map(x=>`<a href="/kanji/${SLUG[x.id]}/" id="idx-${x.id}" lang="en" aria-label="${x.k}, ${x.gloss}: ${x.on.length+x.kun.length} readings"${cur&&cur===x?' aria-current="page"':""}><span lang="ja">${x.k}</span><small aria-hidden="true">${x.on.length+x.kun.length}</small></a>`).join("");
+
+function renderExamples(){
+  const el=$("examples"); if(!el||!cur)return;
+  const list=POOL[cur.k]||[]; if(!list.length){el.innerHTML="";return}
+  const order=[];list.forEach(it=>{if(!order.includes(it.g))order.push(it.g)});
+  const groups=order.map(g=>{
+    const its=list.filter(it=>it.g===g);
+    const head=g==="sp"?"Special readings (read as a whole word)":`${g} · ${romaji(g)}`;
+    const lis=its.map(it=>`<li class="ex"><p class="ex-s" lang="ja">${esc(it.s).replace("{}",`<mark>${esc(it.w)}</mark>`)}</p><p class="ex-r"><span lang="ja">${esc(it.w)} = ${esc(it.r)}</span> · ${romaji(it.r)}</p><p class="ex-en">${esc(it.en)}</p>${explain(it,false)}</li>`).join("");
+    return `<h3 lang="ja">${head}</h3><ol class="ex-list">${lis}</ol>`}).join("");
+  el.innerHTML=`<h2>Example sentences with ${cur.k}</h2><p class="lede">${list.length} sentences with the answer shown, grouped by the reading of the highlighted word. The quiz above draws from the same sentences, so you can come back here to check what you missed.</p>${groups}`;
+}
 
 function renderSheet(){
   const x=cur,n=x.on.length+x.kun.length;
@@ -508,7 +520,40 @@ const POOL={
   {s:"コンビニに{}が入った。",w:"強盗",r:"ごうとう",g:"ごう",x:["きょうとう","つよとう","しいとう"],en:"A robber broke into the convenience store."},
   {s:"今日は風が{}。",w:"強い",r:"つよい",g:"つよ",x:["きょうい","ごうい","しいい"],en:"The wind is strong today."},
   {s:"雨が{}きた。",w:"強まって",r:"つよまって",g:"つよ",x:["きょうまって","ごうまって","しいまって"],en:"The rain is getting heavier."},
-  {s:"また残業を{}。",w:"強いられた",r:"しいられた",g:"し",x:["つよいられた","きょういられた","ごういられた"],en:"I was forced to work overtime again."}]
+  {s:"また残業を{}。",w:"強いられた",r:"しいられた",g:"し",x:["つよいられた","きょういられた","ごういられた"],en:"I was forced to work overtime again."}],
+ "女":[
+  {s:"あの{}は映画で有名になった。",w:"女優",r:"じょゆう",g:"じょ",x:["にょゆう","おんなゆう","めゆう"],en:"That actress became famous through films."},
+  {s:"この店は{}に人気がある。",w:"女性",r:"じょせい",g:"じょ",x:["にょせい","おんなせい","めせい"],en:"This shop is popular with women."},
+  {s:"{}は今年、小学校に入る。",w:"長女",r:"ちょうじょ",g:"じょ",x:["ちょうにょ","ちょうおんな","ながめ"],en:"Our eldest daughter starts elementary school this year."},
+  {s:"{}は窓の外を見ていた。",w:"少女",r:"しょうじょ",g:"じょ",x:["しょうにょ","しょうおんな","すくなめ"],en:"The girl was looking out of the window."},
+  {s:"家のことは{}に任せておけば安心だ。",w:"女房",r:"にょうぼう",g:"にょう",x:["じょぼう","おんなぼう","めぼう"],note:"女房 is a casual, slightly old-fashioned word for one's own wife, mostly used by men.",en:"I can rest easy if I leave the house to my wife."},
+  {s:"{}が空から舞い降りる昔話がある。",w:"天女",r:"てんにょ",g:"にょ",x:["てんじょ","てんおんな","てんめ"],en:"There is an old tale of a celestial maiden floating down from the sky."},
+  {s:"公園で{}が遊んでいる。",w:"女の子",r:"おんなのこ",g:"おんな",x:["じょのこ","にょのこ","おんなのご"],en:"A girl is playing in the park."},
+  {s:"{}は難しい、とよく言われる。",w:"女心",r:"おんなごころ",g:"おんな",x:["じょしん","にょしん","めごころ"],en:"People often say a woman's heart is hard to understand."},
+  {s:"広場に{}の像が立っている。",w:"女神",r:"めがみ",g:"め",x:["にょがみ","おんながみ","おんなしん"],also:{r:"じょしん",why:"じょしん is a rarer reading, mostly seen in writing. めがみ is the usual reading."},en:"A statue of a goddess stands in the square."},
+  {s:"{}の祈りが神社に響いた。",w:"乙女",r:"おとめ",g:"sp",x:["おつじょ","いつめ","おとじょ"],en:"A maiden's prayer rang through the shrine."}],
+ "白":[
+  {s:"試験の答案を{}のまま出してしまった。",w:"白紙",r:"はくし",g:"はく",x:["びゃくし","しろし","はくがみ"],en:"I handed in my test paper blank."},
+  {s:"名前の欄が{}になっている。",w:"空白",r:"くうはく",g:"はく",x:["くうびゃく","そらしろ","あきはく"],en:"The name box has been left blank."},
+  {s:"ついに犯人が{}した。",w:"白状",r:"はくじょう",g:"はく",x:["びゃくじょう","しろじょう","しらじょう"],en:"The culprit finally confessed."},
+  {s:"鍋に{}を入れる。",w:"白菜",r:"はくさい",g:"はく",x:["びゃくさい","しろさい","しらさい"],en:"I put napa cabbage in the hot pot."},
+  {s:"湖に{}が泳いでいる。",w:"白鳥",r:"はくちょう",g:"はく",x:["びゃくちょう","しらちょう","はくとり"],en:"Swans are swimming on the lake."},
+  {s:"{}シャツを買った。",w:"白い",r:"しろい",g:"しろ",x:["しらい","はくい","つろい"],en:"I bought a white shirt."},
+  {s:"{}の魚が好きだ。",w:"白身",r:"しろみ",g:"しろ",x:["はくみ","しらみ","びゃくみ"],en:"I like white-fleshed fish."},
+  {s:"すき焼きに{}を入れた。",w:"白滝",r:"しらたき",g:"しら",x:["しろたき","はくたき","しろだき"],en:"I put shirataki noodles in the sukiyaki."},
+  {s:"夜が明けて、空が{}できた。",w:"白んで",r:"しらんで",g:"しら",x:["しろんで","はくんで","しらいで"],en:"Day broke and the sky began to turn light."},
+  {s:"最近、{}が増えてきた。",w:"白髪",r:"しらが",g:"sp",x:["しろかみ","しろが","はくが"],also:{r:"はくはつ",why:"はくはつ is also correct, but it is a formal or literary word. In everyday speech it's しらが."},en:"I've been getting more gray hair lately."}],
+ "角":[
+  {s:"ピザを{}に切った。",w:"三角",r:"さんかく",g:"かく",x:["さんかど","みつかく","さんつの"],en:"I cut the pizza into triangles."},
+  {s:"写真を撮る{}を変えてみた。",w:"角度",r:"かくど",g:"かく",x:["かどど","つのど","かくたび"],en:"I tried changing the angle I take the photo from."},
+  {s:"暗くなって{}がわからなくなった。",w:"方角",r:"ほうがく",g:"かく",x:["ほうかく","ほうかど","かたかく"],en:"It got dark and I lost my sense of direction."},
+  {s:"{}箱にお菓子が入っている。",w:"四角い",r:"しかくい",g:"かく",x:["よんかくい","しかど","よつかどい"],en:"The sweets are in a square box."},
+  {s:"{}にパン屋がある。",w:"街角",r:"まちかど",g:"かど",x:["まちかく","まちつの","まちすみ"],en:"There's a bakery on the street corner."},
+  {s:"次の{}を右に曲がってください。",w:"曲がり角",r:"まがりかど",g:"かど",x:["まがりかく","まがりつの","きょくかく"],en:"Please turn right at the next corner."},
+  {s:"机の{}にぶつかった。",w:"角",r:"かど",g:"かど",x:["かく","つの","すみ"],note:"On its own, 角 is read かど for a corner and つの for a horn. The word around it tells you which.",en:"I bumped into the corner of the desk."},
+  {s:"{}は日当たりがいい。",w:"角部屋",r:"かどべや",g:"かど",x:["かくべや","つのべや","かどへや"],en:"The corner unit gets good sunlight."},
+  {s:"鹿の{}は毎年生えかわる。",w:"角",r:"つの",g:"つの",x:["かく","かど","すみ"],note:"On its own, 角 is read かど for a corner and つの for a horn. The word around it tells you which.",en:"A deer's antlers grow back every year."},
+  {s:"{}の音が山にこだました。",w:"角笛",r:"つのぶえ",g:"つの",x:["かくぶえ","かどぶえ","つのふえ"],en:"The sound of a horn echoed on the mountain."}],
 };
 /* Hard mode: longer, natural sentences that use the same kanji several times. Several per kanji, picked at random. */
 const HARD=[
@@ -594,7 +639,25 @@ const HARD=[
  {k:"強",en:"A company that pushes people into overtime with heavy-handed methods will eventually lose its staff.",
   parts:[{w:"強引",r:"ごういん",x:["きょういん","つよびき","しいいん"]},"なやり方で残業を",{w:"強いる",r:"しいる",x:["つよいる","きょういる","ごういる"]},"会社からは、いずれ人が辞めていく。"]},
  {k:"強",en:"There was a robbery in the neighborhood recently, so the police have stepped up their patrols.",
-  parts:["最近、近所で",{w:"強盗",r:"ごうとう",x:["きょうとう","つよとう","しいとう"]},"事件があったので、警察がパトロールを",{w:"強化",r:"きょうか",x:["ごうか","つよか","しいか"]},"している。"]}
+  parts:["最近、近所で",{w:"強盗",r:"ごうとう",x:["きょうとう","つよとう","しいとう"]},"事件があったので、警察がパトロールを",{w:"強化",r:"きょうか",x:["ごうか","つよか","しいか"]},"している。"]},
+ {k:"女",en:"That actress was born the eldest daughter and, from a young age, liked reading better than the games girls were supposed to like.",
+  parts:["あの",{w:"女優",r:"じょゆう",x:["にょゆう","おんなゆう","めゆう"]},"は",{w:"長女",r:"ちょうじょ",x:["ちょうにょ","ちょうおんな","ながめ"]},"として生まれ、幼いころから",{w:"女の子",r:"おんなのこ",x:["じょのこ","にょのこ","おんなのご"]},"らしい遊びより読書が好きだった。"]},
+ {k:"女",en:"In front of a statue of a goddess from mythology, a girl quietly pressed her hands together.",
+  parts:["神話に出てくる",{w:"女神",r:"めがみ",x:["にょがみ","おんながみ","おんなしん"],also:{r:"じょしん",why:"じょしん is a rarer reading, mostly seen in writing. めがみ is the usual reading."}},"の像の前で、一人の",{w:"少女",r:"しょうじょ",x:["しょうにょ","しょうおんな","すくなめ"]},"が静かに手を合わせていた。"]},
+ {k:"女",en:"In the feather-robe legend, a celestial maiden who comes down to earth becomes a fisherman's wife, but in the end she returns to heaven.",
+  parts:["羽衣伝説では、地上に降りた",{w:"天女",r:"てんにょ",x:["てんじょ","てんおんな","てんめ"]},"が漁師の",{w:"女房",r:"にょうぼう",x:["じょぼう","おんなぼう","めぼう"],note:"女房 is a casual, slightly old-fashioned word for one's own wife, mostly used by men."},"になるが、最後は天に帰ってしまう。"]},
+ {k:"白",en:"Tonight I put white fish, napa cabbage and shirataki noodles in the hot pot.",
+  parts:["今夜は",{w:"白身",r:"しろみ",x:["はくみ","しらみ","びゃくみ"]},"の魚と",{w:"白菜",r:"はくさい",x:["びゃくさい","しろさい","しらさい"]},"と",{w:"白滝",r:"しらたき",x:["しろたき","はくたき","しろだき"]},"を鍋に入れた。"]},
+ {k:"白",en:"While I was watching the swans by the lake, the eastern sky began to turn light.",
+  parts:["湖のほとりで",{w:"白鳥",r:"はくちょう",x:["びゃくちょう","しらちょう","はくとり"]},"を眺めているうちに、東の空が",{w:"白んで",r:"しらんで",x:["しろんで","はくんで","しらいで"]},"きた。"]},
+ {k:"白",en:"My father has been getting more gray hair lately, and white shirts suit him well now.",
+  parts:["最近、父は",{w:"白髪",r:"しらが",x:["しろかみ","しろが","はくが"],also:{r:"はくはつ",why:"はくはつ is also correct, but it is a formal or literary word. In everyday speech it's しらが."}},"が増えて、",{w:"白い",r:"しろい",x:["しらい","はくい","つろい"]},"シャツがよく似合うようになった。"]},
+ {k:"角",en:"I moved into the corner unit of a square building on a street corner by the station.",
+  parts:["駅前の",{w:"街角",r:"まちかど",x:["まちかく","まちつの","まちすみ"]},"にある",{w:"四角い",r:"しかくい",x:["よんかくい","しかど","よつかどい"]},"建物の",{w:"角部屋",r:"かどべや",x:["かくべや","つのべや","かどへや"]},"に引っ越した。"]},
+ {k:"角",en:"To change the angle of the photo, I put the camera on a triangular stand.",
+  parts:["写真を撮る",{w:"角度",r:"かくど",x:["かどど","つのど","かくたび"]},"を変えるため、",{w:"三角",r:"さんかく",x:["さんかど","みつかく","さんつの"]},"の形をした台にカメラを載せた。"]},
+ {k:"角",en:"Past the next corner, a rock shaped like a cow's horn came into view.",
+  parts:["次の",{w:"曲がり角",r:"まがりかど",x:["まがりかく","まがりつの","きょくかく"]},"を過ぎると、牛の",{w:"角",r:"つの",x:["かく","かど","すみ"],note:"On its own, 角 is read かど for a corner and つの for a horn. The word around it tells you which."},"のような形をした岩が見えてきた。"]}
 ];
 
 /* Very hard: one passage that uses every Jōyō reading of the kanji once.
@@ -734,5 +797,5 @@ startChal("mix");
 
 
 
-if(cur){renderSheet();startChal(KANJI_KEYS.includes(cur.k)?cur.k:"mix")}
+if(cur){renderSheet();renderExamples();startChal(KANJI_KEYS.includes(cur.k)?cur.k:"mix")}
 newRound();
