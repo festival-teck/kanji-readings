@@ -1,7 +1,7 @@
 import json,re,os
 from playwright.sync_api import sync_playwright
 B="http://localhost:8777"
-pages=["/","/guide/which-reading/","/sources/","/privacy/","/404.html"]+[re.sub(r'.*/(kanji/[^/]+)/index.html',r'/\1/',f) for f in os.popen("ls /home/claude/kanji-readings/kanji/*/index.html").read().split()]
+pages=["/","/guide/which-reading/","/guide/dates/","/guide/sound-changes/","/guide/special-readings/","/sources/","/privacy/","/404.html"]+[re.sub(r'.*/(kanji/[^/]+)/index.html',r'/\1/',f) for f in os.popen("ls /home/claude/kanji-readings/kanji/*/index.html").read().split()]
 errs=[];bad=[]
 with sync_playwright() as p:
     br=p.chromium.launch()

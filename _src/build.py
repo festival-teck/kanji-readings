@@ -223,9 +223,214 @@ priv = head("Privacy Policy | Kanji Readings Quiz","How Kanji Readings Quiz hand
 pages.append(("/privacy/","privacy/index.html",priv))
 
 # ---- guide: which reading
-GUIDE_BODY = '<main class="page-text">\n<h1>Which reading do I use? On\'yomi, kun\'yomi and the patterns that decide</h1>\n<p>Most kanji have more than one reading. 生 has 12 in the official Jōyō Kanji table. The good news: you rarely have to guess. The reading is decided by the <b>word</b> the kanji is in, and a handful of patterns cover most words you will meet. This guide walks through them with examples.</p>\n\n<h2>1. Hiragana after the kanji → kun\'yomi</h2>\n<p>When a kanji is followed by hiragana that belong to the same word (okurigana), it is almost always read with its native Japanese reading, the kun\'yomi.</p>\n<table>\n<thead><tr><th>Word</th><th>Reading</th><th>Meaning</th></tr></thead>\n<tbody>\n<tr><td>生きる</td><td>いきる ikiru</td><td>to live</td></tr>\n<tr><td>明るい</td><td>あかるい akarui</td><td>bright</td></tr>\n<tr><td>行く</td><td>いく iku</td><td>to go</td></tr>\n<tr><td>上がる</td><td>あがる agaru</td><td>to go up</td></tr>\n</tbody>\n</table>\n\n<h2>2. Two or more kanji together → usually on\'yomi</h2>\n<p>Compounds made only of kanji are usually read with the Chinese-derived on\'yomi.</p>\n<table>\n<thead><tr><th>Word</th><th>Reading</th><th>Meaning</th></tr></thead>\n<tbody>\n<tr><td>先生</td><td>せんせい sensei</td><td>teacher</td></tr>\n<tr><td>説明</td><td>せつめい setsumei</td><td>explanation</td></tr>\n<tr><td>旅行</td><td>りょこう ryokou</td><td>trip</td></tr>\n<tr><td>毎日</td><td>まいにち mainichi</td><td>every day</td></tr>\n</tbody>\n</table>\n<p>There are exceptions. Some compounds use kun\'yomi for both kanji (朝日 あさひ asahi, "morning sun"), and some mix the two: 台所 だいどころ daidokoro ("kitchen") is on + kun, while 見本 みほん mihon ("sample") is kun + on. When a compound doesn\'t follow the usual pattern, learn it as a word.</p>\n\n<h2>3. A kanji on its own → often kun\'yomi</h2>\n<p>A single kanji used as a noun by itself is usually read with kun\'yomi: 日 ひ hi ("day, sun"), 山 やま yama ("mountain"), 生 なま nama ("raw").</p>\n\n<h2>4. Sounds change where words join</h2>\n<p>Readings can shift slightly when two parts join. Knowing the two most common changes makes many "irregular" words regular.</p>\n<ul>\n<li><b>Voicing (rendaku):</b> the first sound of the second part becomes voiced. 手 te + 紙 kami → 手紙 てがみ tegami ("letter"); 人 hito + 人 hito → 人々 ひとびと hitobito ("people").</li>\n<li><b>Small っ (gemination):</b> the end of the first part becomes a small っ. 学 gaku + 校 kou → 学校 がっこう gakkou ("school"); 一 ichi + 本 hon → 一本 いっぽん ippon ("one long object").</li>\n</ul>\n\n<h2>5. Special readings belong to the whole word</h2>\n<p>Some words have a reading for the word as a whole that can\'t be split by character. These are called jukujikun. Common ones: 今日 きょう kyou ("today"), 明日 あした ashita ("tomorrow"), 大人 おとな otona ("adult"), 芝生 しばふ shibafu ("lawn"). Memorize them as words.</p>\n\n<h2>6. Dates are their own system</h2>\n<p>Days of the month use special readings for the 1st to the 10th, the 14th, 20th and 24th: 一日 ついたち tsuitachi, 二日 ふつか futsuka, 三日 みっか mikka … 二十日 はつか hatsuka. Other dates use にち nichi (十一日 じゅういちにち). See the <a href="/kanji/nichi-day/">日 page</a> for the full pattern.</p>\n\n<h2>A study method that works</h2>\n<ol>\n<li><b>Learn words, not lists of readings.</b> "先生 = sensei" sticks better than "生 = sei, shou, i(kiru)…".</li>\n<li><b>Check for hiragana first.</b> If there is okurigana, try kun\'yomi; if it\'s an all-kanji compound, try on\'yomi.</li>\n<li><b>Test yourself.</b> Recalling an answer helps you remember it better than rereading. The quiz on each kanji page asks you to read real words in sentences.</li>\n</ol>\n<p>Practice with the kanji that have the most readings: <a href="/kanji/sei-life/">生</a>, <a href="/kanji/ka-down/">下</a>, <a href="/kanji/mei-bright/">明</a>, <a href="/kanji/jou-up/">上</a> and <a href="/kanji/kou-go/">行</a>, or start from the <a href="/">quiz home</a>.</p>\n<p><small>Readings follow the official Jōyō Kanji table. Romaji is a plain kana-by-kana guide. Written by FD, the operator of labfond.</small></p>\n</main>'
+GUIDE_BODY = '<main class="page-text">\n<h1>Which reading do I use? On\'yomi, kun\'yomi and the patterns that decide</h1>\n<p>Most kanji have more than one reading. 生 has 12 in the official Jōyō Kanji table. The good news: you rarely have to guess. The reading is decided by the <b>word</b> the kanji is in, and a handful of patterns cover most words you will meet. This guide walks through them with examples.</p>\n\n<h2>1. Hiragana after the kanji → kun\'yomi</h2>\n<p>When a kanji is followed by hiragana that belong to the same word (okurigana), it is almost always read with its native Japanese reading, the kun\'yomi.</p>\n<table>\n<thead><tr><th>Word</th><th>Reading</th><th>Meaning</th></tr></thead>\n<tbody>\n<tr><td>生きる</td><td>いきる ikiru</td><td>to live</td></tr>\n<tr><td>明るい</td><td>あかるい akarui</td><td>bright</td></tr>\n<tr><td>行く</td><td>いく iku</td><td>to go</td></tr>\n<tr><td>上がる</td><td>あがる agaru</td><td>to go up</td></tr>\n</tbody>\n</table>\n\n<h2>2. Two or more kanji together → usually on\'yomi</h2>\n<p>Compounds made only of kanji are usually read with the Chinese-derived on\'yomi.</p>\n<table>\n<thead><tr><th>Word</th><th>Reading</th><th>Meaning</th></tr></thead>\n<tbody>\n<tr><td>先生</td><td>せんせい sensei</td><td>teacher</td></tr>\n<tr><td>説明</td><td>せつめい setsumei</td><td>explanation</td></tr>\n<tr><td>旅行</td><td>りょこう ryokou</td><td>trip</td></tr>\n<tr><td>毎日</td><td>まいにち mainichi</td><td>every day</td></tr>\n</tbody>\n</table>\n<p>There are exceptions. Some compounds use kun\'yomi for both kanji (朝日 あさひ asahi, "morning sun"), and some mix the two: 台所 だいどころ daidokoro ("kitchen") is on + kun, while 見本 みほん mihon ("sample") is kun + on. When a compound doesn\'t follow the usual pattern, learn it as a word.</p>\n\n<h2>3. A kanji on its own → often kun\'yomi</h2>\n<p>A single kanji used as a noun by itself is usually read with kun\'yomi: 日 ひ hi ("day, sun"), 山 やま yama ("mountain"), 生 なま nama ("raw").</p>\n\n<h2>4. Sounds change where words join</h2>\n<p>Readings can shift slightly when two parts join. Knowing the two most common changes makes many "irregular" words regular.</p>\n<ul>\n<li><b>Voicing (rendaku):</b> the first sound of the second part becomes voiced. 手 te + 紙 kami → 手紙 てがみ tegami ("letter"); 人 hito + 人 hito → 人々 ひとびと hitobito ("people").</li>\n<li><b>Small っ (gemination):</b> the end of the first part becomes a small っ. 学 gaku + 校 kou → 学校 がっこう gakkou ("school"); 一 ichi + 本 hon → 一本 いっぽん ippon ("one long object").</li>\n</ul>\n\n<h2>5. Special readings belong to the whole word</h2>\n<p>Some words have a reading for the word as a whole that can\'t be split by character. These are called jukujikun. Common ones: 今日 きょう kyou ("today"), 明日 あした ashita ("tomorrow"), 大人 おとな otona ("adult"), 芝生 しばふ shibafu ("lawn"). Memorize them as words.</p>\n\n<h2>6. Dates are their own system</h2>\n<p>Days of the month use special readings for the 1st to the 10th, the 14th, 20th and 24th: 一日 ついたち tsuitachi, 二日 ふつか futsuka, 三日 みっか mikka … 二十日 はつか hatsuka. Other dates use にち nichi (十一日 じゅういちにち). See the <a href="/kanji/nichi-day/">日 page</a> for the full pattern.</p>\n\n<h2>A study method that works</h2>\n<ol>\n<li><b>Learn words, not lists of readings.</b> "先生 = sensei" sticks better than "生 = sei, shou, i(kiru)…".</li>\n<li><b>Check for hiragana first.</b> If there is okurigana, try kun\'yomi; if it\'s an all-kanji compound, try on\'yomi.</li>\n<li><b>Test yourself.</b> Recalling an answer helps you remember it better than rereading. The quiz on each kanji page asks you to read real words in sentences.</li>\n</ol>\n<p>Practice with the kanji that have the most readings: <a href="/kanji/sei-life/">生</a>, <a href="/kanji/ka-down/">下</a>, <a href="/kanji/mei-bright/">明</a>, <a href="/kanji/jou-up/">上</a> and <a href="/kanji/kou-go/">行</a>, or start from the <a href="/">quiz home</a>.</p>\n<p>Go deeper: <a href="/guide/dates/">Japanese dates</a> · <a href="/guide/sound-changes/">Sound changes (rendaku, small っ)</a> · <a href="/guide/special-readings/">Special readings</a>.</p>\n<p><small>Readings follow the official Jōyō Kanji table. Romaji is a plain kana-by-kana guide. Written by FD, the operator of labfond.</small></p>\n</main>'
 guide = head("Which Reading Do I Use? On'yomi vs Kun'yomi Patterns | Kanji Readings Quiz",'How to tell which reading a kanji takes: okurigana, compounds, single kanji, sound changes (rendaku, small っ), special readings and dates — with examples.',"/guide/which-reading/","/og/default.png","")+'<div class="wrap"><header><p class="brand"><a href="/">Kanji Readings <span>Quiz</span></a></p></header>\n'+GUIDE_BODY+'\n'+FOOT+'\n</div>\n</body>\n</html>\n'
 pages.append(("/guide/which-reading/","guide/which-reading/index.html",guide))
+
+# ---- deeper guides (same template as the main guide)
+def guide_page(slug, title, desc, body):
+    path = f"/guide/{slug}/"
+    html = head(title, desc, path, "/og/default.png", "") + '<div class="wrap"><header><p class="brand"><a href="/">Kanji Readings <span>Quiz</span></a></p></header>\n<main class="page-text">\n' + body + '\n<p><small>Readings follow the official Jōyō Kanji table. Romaji is a plain kana-by-kana guide. Written by ' + OPER + ', the operator of labfond.</small></p>\n</main>\n' + FOOT + '\n</div>\n</body>\n</html>\n'
+    pages.append((path, f"guide/{slug}/index.html", html))
+    return path
+
+DATES_BODY = '''<h1>Japanese dates: how to read days, months and weekdays</h1>
+<p>Dates are the place where learners meet the most "irregular" readings at once. The good news is that the system is small: twelve month names that follow one rule, seven weekday names, and a short list of special day-of-the-month readings. Learn those and you can read almost any date.</p>
+
+<h2>Months: number + 月 (がつ)</h2>
+<p>Months are the number plus 月 <i>gatsu</i>, and each number takes its normal reading. Three are easy to get wrong because the number is read in an unexpected way.</p>
+<table>
+<thead><tr><th>Month</th><th>Reading</th><th>Watch out</th></tr></thead>
+<tbody>
+<tr><td>一月</td><td>いちがつ ichigatsu</td><td></td></tr>
+<tr><td>四月</td><td>しがつ shigatsu</td><td>4 is し here, not よん</td></tr>
+<tr><td>七月</td><td>しちがつ shichigatsu</td><td>7 is しち here, not なな</td></tr>
+<tr><td>九月</td><td>くがつ kugatsu</td><td>9 is く here, not きゅう</td></tr>
+</tbody>
+</table>
+<p>The other months are regular: 二月 にがつ, 三月 さんがつ, 五月 ごがつ, 六月 ろくがつ, 八月 はちがつ, 十月 じゅうがつ, 十一月 じゅういちがつ, 十二月 じゅうにがつ.</p>
+
+<h2>Days of the month: the special readings</h2>
+<p>The first ten days, plus the 14th, 20th and 24th, have their own readings. These are native Japanese counting words, which is why they do not look like the number.</p>
+<table>
+<thead><tr><th>Day</th><th>Reading</th></tr></thead>
+<tbody>
+<tr><td>一日</td><td>ついたち tsuitachi</td></tr>
+<tr><td>二日</td><td>ふつか futsuka</td></tr>
+<tr><td>三日</td><td>みっか mikka</td></tr>
+<tr><td>四日</td><td>よっか yokka</td></tr>
+<tr><td>五日</td><td>いつか itsuka</td></tr>
+<tr><td>六日</td><td>むいか muika</td></tr>
+<tr><td>七日</td><td>なのか nanoka</td></tr>
+<tr><td>八日</td><td>ようか youka</td></tr>
+<tr><td>九日</td><td>ここのか kokonoka</td></tr>
+<tr><td>十日</td><td>とおか tooka</td></tr>
+<tr><td>十四日</td><td>じゅうよっか juuyokka</td></tr>
+<tr><td>二十日</td><td>はつか hatsuka</td></tr>
+<tr><td>二十四日</td><td>にじゅうよっか nijuuyokka</td></tr>
+</tbody>
+</table>
+<p>Every other day is the number plus 日 <i>nichi</i>: 十一日 じゅういちにち, 十二日 じゅうににち, 十五日 じゅうごにち, 二十一日 にじゅういちにち, 三十一日 さんじゅういちにち. Watch the numbers 7 and 9 in the teens and twenties: the usual readings are 十七日 じゅうしちにち, 十九日 じゅうくにち and 二十九日 にじゅうくにち.</p>
+
+<h2>Two traps</h2>
+<ul>
+<li><b>一日 has two readings.</b> As a date, "the 1st", it is ついたち. As an amount of time, "one day" or "all day", it is いちにち: 一日中 いちにちじゅう ("all day long"). Context decides.</li>
+<li><b>二十日 and 二十歳 look alike.</b> 二十日 is はつか ("the 20th" or "twenty days"). The age 二十歳 is はたち ("twenty years old"). Both are special words that cannot be split into single-kanji readings.</li>
+</ul>
+
+<h2>Weekdays: the element + 曜日</h2>
+<p>Weekday names are built from the Japanese names of the sun, moon and five elements, followed by 曜日 <i>youbi</i>.</p>
+<table>
+<thead><tr><th>Weekday</th><th>Reading</th></tr></thead>
+<tbody>
+<tr><td>日曜日</td><td>にちようび nichiyoubi</td></tr>
+<tr><td>月曜日</td><td>げつようび getsuyoubi</td></tr>
+<tr><td>火曜日</td><td>かようび kayoubi</td></tr>
+<tr><td>水曜日</td><td>すいようび suiyoubi</td></tr>
+<tr><td>木曜日</td><td>もくようび mokuyoubi</td></tr>
+<tr><td>金曜日</td><td>きんようび kinyoubi</td></tr>
+<tr><td>土曜日</td><td>どようび doyoubi</td></tr>
+</tbody>
+</table>
+<p>Note that 日 is read にち here and 月 is read げつ: the same on'yomi they use in 日本 and 月. In casual writing the 曜日 is often dropped, and you will see just 月, 火, 水 and so on.</p>
+
+<h2>A quick way to practise</h2>
+<ol>
+<li>Memorise the ten day words as one chant: ついたち, ふつか, みっか, よっか, いつか, むいか, なのか, ようか, ここのか, とおか.</li>
+<li>Derive 14 and 24 from 4: じゅう + よっか, にじゅう + よっか.</li>
+<li>Treat 20 as a separate word, はつか.</li>
+<li>Read every other day as number + にち.</li>
+</ol>
+<p>For more on how 日 behaves in other words, see the <a href="/kanji/nichi-day/">日 page</a>. For a wider view of words that cannot be split into single-kanji readings, read <a href="/guide/special-readings/">special readings (jukujikun)</a>.</p>'''
+
+RENDAKU_BODY = '''<h1>Sound changes in compounds: rendaku and the small っ</h1>
+<p>When two words join, the reading of the second (or the first) part often shifts. Two changes cover a large share of the "irregular" words you will meet: voicing (rendaku) and the small っ.</p>
+
+<h2>Rendaku: why 手 + 紙 becomes てがみ, not てかみ</h2>
+<p>Rendaku (連濁) is a sound change in which the first consonant of the second part of a compound becomes voiced: <i>k</i> becomes <i>g</i>, <i>s</i> becomes <i>z</i>, <i>t</i> becomes <i>d</i>, <i>h</i> becomes <i>b</i>. It explains why the same kanji can be read two ways depending on where it sits in a word.</p>
+
+<h3>The basic pattern</h3>
+<table>
+<thead><tr><th>Word</th><th>Parts</th><th>Reading</th><th>Change</th></tr></thead>
+<tbody>
+<tr><td>手紙</td><td>て + かみ</td><td>てがみ tegami</td><td>k → g</td></tr>
+<tr><td>星空</td><td>ほし + そら</td><td>ほしぞら hoshizora</td><td>s → z</td></tr>
+<tr><td>本棚</td><td>ほん + たな</td><td>ほんだな hondana</td><td>t → d</td></tr>
+<tr><td>花火</td><td>はな + ひ</td><td>はなび hanabi</td><td>h → b</td></tr>
+<tr><td>言葉</td><td>こと + は</td><td>ことば kotoba</td><td>h → b</td></tr>
+</tbody>
+</table>
+<p>The kanji did not change. 紙 is read かみ on its own and 日 or 火 can be ひ, but inside a compound the second part is voiced.</p>
+
+<h3>Repeated kanji</h3>
+<p>When a word is made by repeating a kanji, the second copy is often voiced, and the repeat mark 々 stands for it: 人々 ひとびと (people), 時々 ときどき (sometimes), 国々 くにぐに (countries), 山々 やまやま (mountains), 日々 ひび (day after day). Not every repeat is voiced, though: 年々 is read ねんねん.</p>
+
+<h3>Rendaku is not a hard rule</h3>
+<p>Rendaku is a tendency, not a law you can apply blindly. Whether a given word has it is something you learn with the word. Three guidelines help:</p>
+<ul>
+<li><b>It is a kun'yomi habit.</b> Native Japanese compounds such as 手紙, 星空 and 花火 show it often. Compounds made of two on'yomi, such as 学校 がっこう or 毎日 まいにち, usually do not.</li>
+<li><b>A voiced sound already in the second part usually blocks it.</b> This is known as Lyman's law. 神 かみ + 風 かぜ is 神風 かみかぜ, not かみがぜ, because かぜ already contains a voiced <i>z</i>. Compare 折り紙 おりがみ, where かみ has no voiced sound and rendaku applies.</li>
+<li><b>Meaning and word type matter.</b> Some compounds where the two parts are listed side by side, as in 草木 くさき ("plants and trees"), stay unvoiced.</li>
+</ul>
+<p>There are many exceptions to all of these, so when you learn a new compound, learn its reading as a whole.</p>
+
+<h3>Why it matters for reading</h3>
+<p>Rendaku is the reason quizzes like this one test words, not single kanji. If you only learned 紙 = かみ, you would read 手紙 as てかみ. If you learned the word 手紙 = てがみ, you would not make that mistake.</p>
+<h2>Small っ: when a reading shortens before a consonant</h2>
+<p>The small っ (促音 <i>sokuon</i>) is a pause that doubles the next consonant. In compounds it appears where the first kanji's reading would otherwise end in <i>tsu</i>, <i>chi</i>, <i>ku</i> or <i>ki</i>.</p>
+<p>When the first kanji has an on'yomi ending in く, き, つ or ち, and the second part starts with a <i>k</i>, <i>s</i>, <i>t</i> or <i>p</i> sound, the ending is often dropped and replaced by っ.</p>
+<table>
+<thead><tr><th>Word</th><th>Parts</th><th>Reading</th></tr></thead>
+<tbody>
+<tr><td>学校</td><td>がく + こう</td><td>がっこう gakkou</td></tr>
+<tr><td>国家</td><td>こく + か</td><td>こっか kokka</td></tr>
+<tr><td>作家</td><td>さく + か</td><td>さっか sakka</td></tr>
+<tr><td>一回</td><td>いち + かい</td><td>いっかい ikkai</td></tr>
+<tr><td>発表</td><td>はつ + ひょう</td><td>はっぴょう happyou</td></tr>
+<tr><td>出発</td><td>しゅつ + はつ</td><td>しゅっぱつ shuppatsu</td></tr>
+<tr><td>切手</td><td>きり + て</td><td>きって kitte</td></tr>
+</tbody>
+</table>
+<p>The last row is a kun'yomi example: きり becomes きっ. It is shorter, but the effect is the same.</p>
+
+<h3>When the next sound is h</h3>
+<p>If the second part starts with <i>h</i>, the double consonant is usually a <i>p</i>: 一本 いっぽん, 発表 はっぴょう, 出発 しゅっぱつ. This is why counters change shape with the number in front of them.</p>
+<table>
+<thead><tr><th>Number + 本</th><th>Reading</th></tr></thead>
+<tbody>
+<tr><td>一本</td><td>いっぽん ippon</td></tr>
+<tr><td>二本</td><td>にほん nihon</td></tr>
+<tr><td>三本</td><td>さんぼん sanbon</td></tr>
+<tr><td>六本</td><td>ろっぽん roppon</td></tr>
+<tr><td>八本</td><td>はっぽん happon</td></tr>
+</tbody>
+</table>
+
+<h3>It does not always happen</h3>
+<p>The pattern is common but not automatic. 日本 can be にほん or にっぽん, and both are used. 学生 is がくせい, not がっせい. When in doubt, read the word aloud and check whether you already know it.</p>
+
+<h3>Reading tips</h3>
+<ul>
+<li>If you see a small っ in a word, the sound before it is the end of the first kanji's reading.</li>
+<li>Do not expect the kanji reading list to show every form. 学 is がく in the table; がっ appears only inside words.</li>
+</ul>
+
+<h2>Why this matters</h2>
+<p>Both changes are the reason quizzes like this one test words, not single kanji. If you only learned 紙 = かみ, you would read 手紙 as てかみ; if you only learned 学 = がく and 校 = こう, you would read 学校 as がくこう. Learn the word, and the sound change comes with it.</p>
+<p>Related: <a href="/guide/which-reading/">Which reading do I use?</a> · <a href="/guide/dates/">Japanese dates</a> · <a href="/guide/special-readings/">Special readings</a></p>'''
+
+SPECIAL_BODY = '''<h1>Special readings (jukujikun): words that cannot be split into kanji</h1>
+<p>Most compounds can be read one kanji at a time. A smaller group cannot. 今日 is not "now" + "day" read separately but the single word きょう. These are called <b>jukujikun</b> (熟字訓): a reading attached to the whole word rather than to each kanji.</p>
+
+<h2>What the official list says</h2>
+<p>The Jōyō Kanji table has an appendix (付表) that lists words whose readings are not built from its kanji readings. It is the best short list of words to learn as wholes. The Ministry of Education's school-stage table includes them too, so they are checked against the same source as the other readings on this site.</p>
+
+<h2>Everyday examples</h2>
+<table>
+<thead><tr><th>Word</th><th>Reading</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>今日</td><td>きょう kyou</td><td>today</td></tr>
+<tr><td>昨日</td><td>きのう kinou</td><td>yesterday</td></tr>
+<tr><td>今年</td><td>ことし kotoshi</td><td>this year</td></tr>
+<tr><td>大人</td><td>おとな otona</td><td>adult</td></tr>
+<tr><td>果物</td><td>くだもの kudamono</td><td>fruit</td></tr>
+<tr><td>眼鏡</td><td>めがね megane</td><td>glasses</td></tr>
+<tr><td>景色</td><td>けしき keshiki</td><td>scenery</td></tr>
+<tr><td>時計</td><td>とけい tokei</td><td>clock, watch</td></tr>
+<tr><td>迷子</td><td>まいご maigo</td><td>lost child</td></tr>
+<tr><td>七夕</td><td>たなばた tanabata</td><td>the Star Festival</td></tr>
+<tr><td>芝生</td><td>しばふ shibafu</td><td>lawn</td></tr>
+</tbody>
+</table>
+<p>The Jōyō appendix also lists 明日 as あす; in everyday speech あした is also used all the time. Both are correct; this site's quiz sentences explain which one a sentence uses.</p>
+
+<h2>People, hands and days</h2>
+<p>Several of the most useful special readings involve a person or a number.</p>
+<table>
+<thead><tr><th>Word</th><th>Reading</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>一人</td><td>ひとり hitori</td><td>one person</td></tr>
+<tr><td>二人</td><td>ふたり futari</td><td>two people</td></tr>
+<tr><td>下手</td><td>へた heta</td><td>unskilled</td></tr>
+<tr><td>上手</td><td>じょうず jouzu</td><td>skilled</td></tr>
+<tr><td>一日</td><td>ついたち tsuitachi</td><td>the 1st of the month</td></tr>
+<tr><td>二十日</td><td>はつか hatsuka</td><td>the 20th, twenty days</td></tr>
+</tbody>
+</table>
+<p>The last two belong to the date system; see <a href="/guide/dates/">Japanese dates</a> for the whole set.</p>
+<p>上手 and 下手 show the idea well. Read as separate kanji, 上 would be じょう and 手 would be しゅ, but the word has its own reading: じょうず. 下手 is へた, not げしゅ. Also note that 下手 can be read しもて when it means "the lower side" or "stage left", so context decides.</p>
+
+<h2>How to learn them</h2>
+<ul>
+<li><b>Learn the word, never the parts.</b> Splitting 迷子 into 迷 (まよ(う)) and 子 (こ) gives the wrong word; the reading is まいご.</li>
+<li><b>Expect kun'yomi-sounding words.</b> Most special readings are native Japanese words that were written with kanji after the fact.</li>
+<li><b>Use the quiz.</b> The "Special readings" tab on the home page asks only these words, so you can check yourself.</li>
+</ul>
+<p>Related: <a href="/guide/which-reading/">Which reading do I use?</a> · <a href="/kanji/sei-life/">生</a> (芝生) · <a href="/kanji/ka-down/">下</a> (下手) · <a href="/kanji/jou-up/">上</a> (上手)</p>'''
+
+guide_page("dates","Japanese Dates: How to Read Days, Months and Weekdays | Kanji Readings Quiz","How to read Japanese dates: the month names, the special readings for the 1st to the 10th, 14th, 20th and 24th, weekdays, and the traps to avoid.",DATES_BODY)
+guide_page("sound-changes","Sound Changes in Japanese Readings: Rendaku (手紙) and the Small っ (学校) | Kanji Readings Quiz","How readings change inside compounds: rendaku voicing (手紙 てがみ, 花火 はなび) and the small っ (学校 がっこう, 出発 しゅっぱつ), with the patterns and the exceptions.",RENDAKU_BODY)
+guide_page("special-readings","Special Readings (Jukujikun): 今日, 大人, 眼鏡 and More | Kanji Readings Quiz","Words whose reading belongs to the whole word, not to each kanji: 今日, 大人, 眼鏡, 上手 and others from the Jōyō appendix.",SPECIAL_BODY)
 
 # ---- sources & method
 SOURCES_BODY = f'''<main class="page-text">
@@ -271,7 +476,7 @@ for path,f,content in pages:
     if lm.get(path,{}).get("h")!=h: lm[path]={"h":h,"d":TODAY}
     lastmod[path]=lm[path]["d"]
 json.dump(lm,open(LM_FILE,"w"),indent=1,sort_keys=True)
-urls=[("/",1.0)]+[(f"/kanji/{SLUG[m['id']]}/",0.8) for m in meta]+[("/guide/which-reading/",0.7),("/sources/",0.5),("/privacy/",0.2)]
+urls=[("/",1.0)]+[(f"/kanji/{SLUG[m['id']]}/",0.8) for m in meta]+[("/guide/which-reading/",0.7)]+[(f"/guide/{s}/",0.6) for s in ("dates","sound-changes","special-readings")]+[("/sources/",0.5),("/privacy/",0.2)]
 open(DIST+"/sitemap.xml","w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{lastmod[u]}</lastmod><priority>{p}</priority></url>\n" for u,p in urls)+'</urlset>\n')
 open(DIST+"/robots.txt","w").write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
 open(DIST+"/favicon.svg","w",encoding="utf8").write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#b8452f"/><text x="32" y="46" font-size="40" text-anchor="middle" fill="#fff" font-family="serif">読</text></svg>')
