@@ -16,7 +16,7 @@ SRC    = os.path.join(HERE,"source-yomikata.html")
 DIST   = os.environ.get("DIST",ROOT)
 SLUG = {"sei":"sei-life","ka":"ka-down","mei":"mei-bright","jou":"jou-up","bun":"bun-part","juu":"juu-heavy",
         "kyou":"kyou-strong","kou":"kou-go","go":"go-after","jo":"jo-woman","haku":"haku-white","dai":"dai-big",
-        "nichi":"nichi-day","jin":"jin-person","kaku":"kaku-corner"}
+        "nichi":"nichi-day","jin":"jin-person","kaku":"kaku-corner","gou":"gou-fit","shoku":"shoku-eat"}
 
 s = open(SRC,encoding="utf8").read()
 def cut(a,b,text=s):

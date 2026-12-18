@@ -129,6 +129,20 @@ const K = [
    {w:"後で",r:"あとで",p:"あと",t:"kun",m:"later"},
    {w:"後れる",r:"おくれる",p:"おく",t:"kun",m:"to fall behind"}],
   sp:[]},
+ {k:"合", id:"gou", gloss:"fit, join, match",
+  on:["ゴウ","ガッ","カッ"],
+  kun:["あ(う)","あ(わす)","あ(わせる)"],
+  ex:[
+   {w:"合格",r:"ごうかく",p:"ごう",t:"on",m:"passing (an exam)"},
+   {w:"都合",r:"つごう",p:"ごう",t:"on",m:"convenience, circumstances"},
+   {w:"合唱",r:"がっしょう",p:"がっ",t:"on",m:"chorus"},
+   {w:"合宿",r:"がっしゅく",p:"がっ",t:"on",m:"training camp"},
+   {w:"合戦",r:"かっせん",p:"かっ",t:"on",m:"battle"},
+   {w:"合羽",r:"かっぱ",p:"かっ",t:"on",m:"raincoat"},
+   {w:"合う",r:"あう",p:"あ",t:"kun",m:"to fit, to match"},
+   {w:"合わす",r:"あわす",p:"あわ",t:"kun",m:"to join, to match"},
+   {w:"合わせる",r:"あわせる",p:"あわ",t:"kun",m:"to combine, to adjust"}],
+  sp:[]},
  {k:"女", id:"jo", gloss:"woman",
   on:["ジョ","ニョ","ニョウ"],
   kun:["おんな","め"],
@@ -166,6 +180,18 @@ const K = [
   sp:[
    {w:"大人",r:"おとな",m:"adult",wrong:["おおひと","おおにん","だいびと"]},
    {w:"大和",r:"やまと",m:"Yamato (old name of Japan)",wrong:["おおわ","たいわ","おおなご"]}]},
+ {k:"食", id:"shoku", gloss:"eat, meal, food",
+  on:["ショク","ジキ"],
+  kun:["く(う)","く(らう)","た(べる)"],
+  ex:[
+   {w:"食事",r:"しょくじ",p:"しょく",t:"on",m:"meal"},
+   {w:"食堂",r:"しょくどう",p:"しょく",t:"on",m:"cafeteria, dining hall"},
+   {w:"朝食",r:"ちょうしょく",p:"しょく",t:"on",m:"breakfast"},
+   {w:"断食",r:"だんじき",p:"じき",t:"on",m:"fasting"},
+   {w:"食う",r:"くう",p:"く",t:"kun",m:"to eat (blunt, casual)"},
+   {w:"食らう",r:"くらう",p:"くら",t:"kun",m:"to eat; to receive (a blow)"},
+   {w:"食べる",r:"たべる",p:"た",t:"kun",m:"to eat"}],
+  sp:[]},
  {k:"日", id:"nichi", gloss:"day, sun",
   on:["ニチ","ジツ"],
   kun:["ひ","か"],
@@ -225,7 +251,7 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(M
 
 /* ---------- study sheet ---------- */
 const PAGE=window.PAGE||{kanji:null,url:""};
-const SLUG={"sei": "sei-life", "ka": "ka-down", "mei": "mei-bright", "jou": "jou-up", "bun": "bun-part", "juu": "juu-heavy", "kyou": "kyou-strong", "kou": "kou-go", "go": "go-after", "jo": "jo-woman", "haku": "haku-white", "dai": "dai-big", "nichi": "nichi-day", "jin": "jin-person", "kaku": "kaku-corner"};
+const SLUG={"sei": "sei-life", "ka": "ka-down", "mei": "mei-bright", "jou": "jou-up", "bun": "bun-part", "juu": "juu-heavy", "kyou": "kyou-strong", "kou": "kou-go", "go": "go-after", "jo": "jo-woman", "haku": "haku-white", "dai": "dai-big", "nichi": "nichi-day", "jin": "jin-person", "kaku": "kaku-corner", "gou": "gou-fit", "shoku": "shoku-eat"};
 let cur=PAGE.kanji?K.find(x=>x.id===PAGE.kanji):null, mode=cur?"this":"all";
 const $=id=>document.getElementById(id);
 $("index").innerHTML=K.map(x=>`<a href="/kanji/${SLUG[x.id]}/" id="idx-${x.id}" lang="en" aria-label="${x.k}, ${x.gloss}: ${x.on.length+x.kun.length} readings"${cur&&cur===x?' aria-current="page"':""}><span lang="ja">${x.k}</span><small aria-hidden="true">${x.on.length+x.kun.length}</small></a>`).join("");
@@ -367,6 +393,12 @@ const TIPS={
  "人":["Nationality or origin uses じん: 日本人, アメリカ人.",
       "Counting people uses にん (三人, 四人 よにん), except 一人 ひとり and 二人 ふたり.",
       "On its own, 人 is ひと. After another word it often softens to びと (恋人 こいびと, 人々 ひとびと)."],
+ "合":["ゴウ is the main on'yomi (合格, 都合, 合流). ガッ appears in 合唱, 合宿 and 合併; カッ is rare (合戦, 合羽).",
+      "あう means to fit, match or meet (間に合う, 意見が合う). あわせる means to put together or adjust (力を合わせる).",
+      "After another word, 合い is read あい: 話し合い, 知り合い. The word 場合 is ばあい."],
+ "食":["ショク is the usual on'yomi (食事, 食堂, 外食). ジキ is rare, as in 断食.",
+      "たべる is the everyday verb. くう and くらう are blunt and casual.",
+      "食 also means a kind of meal or food: 朝食, 和食, 洋食."],
  "角":["カク is used in compounds, often about angles and shapes (三角, 角度).",
       "かど is a corner you can turn or bump into (街角, 机の角).",
       "つの is an animal's horn (牛の角). On its own, 角 can be either かど or つの, so context decides."]
@@ -382,6 +414,8 @@ const SEEN={
  "大":"Restaurants: 大盛り (oomori) is a large serving.",
  "人":"Menus: 2人前 (ni-nin-mae) is a portion for two people.",
  "白":"Supermarkets: 白菜 (hakusai, napa cabbage) and 白米 (hakumai, white rice).",
+ "合":"Key-cutting shops: 合鍵 (aikagi) is a duplicate key.",
+ "食":"Restaurants: 食べ放題 (tabe-houdai) is all-you-can-eat, and 食券 (shokken) is a meal ticket bought from a machine.",
  "角":"Apartment listings: 角部屋 (kado-beya) is a corner unit.",
  "重":"Temples and shrines: 重要文化財 (juuyou bunkazai), Important Cultural Property.",
  "明":"Tokyo: 明治神宮 (Meiji Jingu), the Meiji Shrine.",
@@ -554,6 +588,29 @@ const POOL={
   {s:"{}は日当たりがいい。",w:"角部屋",r:"かどべや",g:"かど",x:["かくべや","つのべや","かどへや"],en:"The corner unit gets good sunlight."},
   {s:"鹿の{}は毎年生えかわる。",w:"角",r:"つの",g:"つの",x:["かく","かど","すみ"],note:"On its own, 角 is read かど for a corner and つの for a horn. The word around it tells you which.",en:"A deer's antlers grow back every year."},
   {s:"{}の音が山にこだました。",w:"角笛",r:"つのぶえ",g:"つの",x:["かくぶえ","かどぶえ","つのふえ"],en:"The sound of a horn echoed on the mountain."}],
+ "合":[
+  {s:"試験に{}した。",w:"合格",r:"ごうかく",g:"ごう",x:["がっかく","かっかく","あいかく"],en:"I passed the exam."},
+  {s:"来週は{}が悪い。",w:"都合",r:"つごう",g:"ごう",x:["つがっ","つあい","とごう"],en:"Next week is not convenient for me."},
+  {s:"クラスで{}の練習をした。",w:"合唱",r:"がっしょう",g:"がっ",x:["ごうしょう","かっしょう","あいしょう"],en:"Our class practiced a choral piece."},
+  {s:"夏休みに{}に参加した。",w:"合宿",r:"がっしゅく",g:"がっ",x:["ごうしゅく","かっしゅく","あいしゅく"],en:"I joined a training camp over the summer break."},
+  {s:"昔の{}を描いた映画を見た。",w:"合戦",r:"かっせん",g:"かっ",x:["ごうせん","がっせん","あいせん"],en:"I watched a film about a battle of long ago."},
+  {s:"雨なので{}を着た。",w:"合羽",r:"かっぱ",g:"かっ",x:["がっぱ","ごうは","あいば"],note:"カッ is a rare on'yomi of 合. You see it in 合羽 and 合戦.",en:"It was raining, so I put on a raincoat."},
+  {s:"朝のバスに{}ように家を出た。",w:"間に合う",r:"まにあう",g:"あ",x:["まにごう","まにかっ","まにあわす"],en:"I left home so as to be in time for the morning bus."},
+  {s:"私は彼と意見が{}。",w:"合う",r:"あう",g:"あ",x:["ごう","がっ","あわう"],en:"He and I see eye to eye."},
+  {s:"駅で友達と{}をした。",w:"待ち合わせ",r:"まちあわせ",g:"あわ",x:["まちあわし","まちごうせ","まちがっせ"],en:"I arranged to meet my friend at the station."},
+  {s:"みんなで力を{}頑張った。",w:"合わせて",r:"あわせて",g:"あわ",x:["ごうせて","がっせて","あいせて"],en:"We all joined forces and did our best."},
+ ],
+ "食":[
+  {s:"夜は家族で{}をする。",w:"食事",r:"しょくじ",g:"しょく",x:["しょくごと","じきじ","たべこと"],en:"In the evening we have a meal with the family."},
+  {s:"学校の{}は昼休みに混む。",w:"食堂",r:"しょくどう",g:"しょく",x:["じきどう","しょくとう","たべどう"],en:"The school cafeteria gets crowded at lunch break."},
+  {s:"風邪で{}がない。",w:"食欲",r:"しょくよく",g:"しょく",x:["じきよく","しょくおく","たべよく"],en:"I have no appetite because of a cold."},
+  {s:"週に一度は{}をする。",w:"外食",r:"がいしょく",g:"しょく",x:["がいじき","そとしょく","がいくう"],en:"I eat out once a week."},
+  {s:"健康のために一日{}をした。",w:"断食",r:"だんじき",g:"じき",x:["だんくい","だんたべ","たんじき"],note:"ジキ is the rarer on'yomi of 食. Learn it as part of the word 断食.",en:"For my health, I fasted for a day."},
+  {s:"朝ご飯にパンを{}。",w:"食べる",r:"たべる",g:"た",x:["くべる","じきる","しょくる"],en:"I eat bread for breakfast."},
+  {s:"あいつは本当によく{}なあ。",w:"食う",r:"くう",g:"く",x:["たう","しょくう","たべう"],note:"食う is a blunt, casual word for 食べる. You hear it mostly in informal speech.",en:"He sure eats a lot, doesn't he?"},
+  {s:"ボクサーは強烈なパンチを{}。",w:"食らった",r:"くらった",g:"くら",x:["たべらった","しょくらった","じきらった"],note:"食らう means to eat, but it is also used for receiving something unpleasant, such as a punch or a scolding.",en:"The boxer took a heavy punch."},
+  {s:"二人の話が{}いる。",w:"食い違って",r:"くいちがって",g:"く",x:["たべちがって","しょくいちがって","じきちがって"],en:"The two accounts do not match."},
+ ],
 };
 /* Hard mode: longer, natural sentences that use the same kanji several times. Several per kanji, picked at random. */
 const HARD=[
@@ -657,7 +714,19 @@ const HARD=[
  {k:"角",en:"To change the angle of the photo, I put the camera on a triangular stand.",
   parts:["写真を撮る",{w:"角度",r:"かくど",x:["かどど","つのど","かくたび"]},"を変えるため、",{w:"三角",r:"さんかく",x:["さんかど","みつかく","さんつの"]},"の形をした台にカメラを載せた。"]},
  {k:"角",en:"Past the next corner, a rock shaped like a cow's horn came into view.",
-  parts:["次の",{w:"曲がり角",r:"まがりかど",x:["まがりかく","まがりつの","きょくかく"]},"を過ぎると、牛の",{w:"角",r:"つの",x:["かく","かど","すみ"],note:"On its own, 角 is read かど for a corner and つの for a horn. The word around it tells you which."},"のような形をした岩が見えてきた。"]}
+  parts:["次の",{w:"曲がり角",r:"まがりかど",x:["まがりかく","まがりつの","きょくかく"]},"を過ぎると、牛の",{w:"角",r:"つの",x:["かく","かど","すみ"],note:"On its own, 角 is read かど for a corner and つの for a horn. The word around it tells you which."},"のような形をした岩が見えてきた。"]},
+ {k:"合",en:"The two schools merged, so we changed the choir's practice time to suit everyone.",
+  parts:["二つの学校が",{w:"合併",r:"がっぺい",x:["ごうへい", "かっぺい", "あいへい"]},"したので、",{w:"合唱",r:"がっしょう",x:["ごうしょう", "かっしょう", "あいしょう"]},"の練習は全員の",{w:"都合",r:"つごう",x:["つがっ", "つあい", "とごう"]},"に",{w:"合わせて",r:"あわせて",x:["ごうせて", "がっせて", "かっせて"]},"時間を変えた。"]},
+ {k:"合",en:"On the first day of camp, I joined up with the friends I had arranged to meet at the station, and we headed for the lodge.",
+  parts:[{w:"合宿",r:"がっしゅく",x:["ごうしゅく", "かっしゅく", "あいしゅく"]},"の初日、駅で",{w:"待ち合わせた",r:"まちあわせた",x:["まちあいた", "まちごうせた", "まちがっせた"]},"仲間と",{w:"合流",r:"ごうりゅう",x:["がっりゅう", "かっりゅう", "あいりゅう"]},"し、宿に向かった。"]},
+ {k:"合",en:"I walked around an old battlefield in the rain in a raincoat, and bought a charm to pray for passing my exam.",
+  parts:["雨の中、",{w:"合羽",r:"かっぱ",x:["がっぱ", "ごうは", "あいば"],note:"カッ is a rare on'yomi of 合. You see it in 合羽 and 合戦."},"を着て古い",{w:"合戦",r:"かっせん",x:["ごうせん", "がっせん", "あいせん"]},"の跡を歩き、",{w:"合格",r:"ごうかく",x:["がっかく", "かっかく", "あいかく"]},"祈願のお守りを買った。"]},
+ {k:"食",en:"I had no appetite because of a cold, and I couldn't manage much breakfast either.",
+  parts:["風邪で",{w:"食欲",r:"しょくよく",x:["じきよく", "しょくおく", "たべよく"]},"がなく、",{w:"朝食",r:"ちょうしょく",x:["ちょうじき", "あさしょく", "ちょうたべ"]},"もあまり",{w:"食べられなかった",r:"たべられなかった",x:["くべられなかった", "しょくべられなかった", "じきべられなかった"]},"。"]},
+ {k:"食",en:"I tried to rethink my life of eating out all the time by choosing my groceries more carefully, but a friend laughed and said it would be the same if I kept eating that much.",
+  parts:[{w:"外食",r:"がいしょく",x:["がいじき", "そとしょく", "がいくう"]},"ばかりの生活を見直そうと",{w:"食品",r:"しょくひん",x:["じきひん", "しょくびん", "たべひん"]},"を選び直したが、友人は「あんなに",{w:"食う",r:"くう",x:["たう", "しょくう", "たべう"],note:"食う is a blunt, casual word for 食べる. You hear it mostly in informal speech."},"なら同じだ」と笑った。"]},
+ {k:"食",en:"The two accounts did not match, so I meant to ask about it at the meal, but I was afraid of drawing criticism and just ate in silence.",
+  parts:["二人の話が",{w:"食い違って",r:"くいちがって",x:["たべちがって", "しょくちがって", "じきいちがって"]},"いたため、",{w:"食事",r:"しょくじ",x:["しょくごと", "じきじ", "たべごと"]},"の席で確かめようとしたが、批判を",{w:"食らう",r:"くらう",x:["たべらう", "しょくらう", "じきらう"],note:"食らう means to eat, but it is also used for receiving something unpleasant, such as criticism or a punch."},"のが怖くて、",{w:"食べ",r:"たべ",x:["くべ", "しょくべ", "じきべ"]},"ながら黙っていた。"]},
 ];
 
 /* Very hard: one passage that uses every Jōyō reading of the kanji once.
@@ -670,7 +739,11 @@ const VHARD=[
  {k:"明",en:"I couldn't sleep that night and waited for morning without turning on a light. The eastern sky began to glow, the room slowly grew lighter, and day broke. The phone calls were getting me nowhere, so once it was fully light I went to the police and explained what had happened. The next day a detective told me what had really happened. It was clear I had nothing to do with it, and at last I saw a ray of hope.",
   parts:["その夜は眠れず、",{w:"明かり",r:"あかり",x:["あけり","めいり","あきり"]},"もつけずに朝を待った。東の空が",{w:"明らみ",r:"あからみ",x:["あきらみ","めいらみ","あけらみ"],note:"明らむ (あからむ) and 明るむ (あかるむ) both mean to grow light. They are mostly used in writing."},"、部屋がしだいに",{w:"明るんで",r:"あかるんで",x:["あきるんで","めいるんで","あけるんで"]},"、夜が",{w:"明けた",r:"あけた",x:["あかけた","めいけた","あきけた"]},"。電話では埒が",{w:"明かない",r:"あかない",x:["めいかない","あけかない","あきない"],note:"埒が明かない (らちがあかない) is a set phrase meaning to get nowhere. It is where the reading あ(く) is used."},"ので、外がすっかり",{w:"明るく",r:"あかるく",x:["あきるく","めいるく","あけるく"]},"なってから警察へ行き、事情を",{w:"説明",r:"せつめい",x:["せつみょう","せつあけ","せつあか"]},"した。",{w:"明くる日",r:"あくるひ",x:["めいくるひ","あきくるひ","みょうくるひ"]},"、刑事が事件の真相を",{w:"明かして",r:"あかして",x:["あけかして","めいかして","あきかして"]},"くれた。私が無関係なのは",{w:"明らか",r:"あきらか",x:["あからか","めいらか","あけらか"]},"で、ようやく",{w:"光明",r:"こうみょう",x:["こうあけ","こうあか","こうみん"]},"が見えた。"]},
  {k:"上",skip:"上せる (のぼせる) and 上す (のぼす) are left out because they are rarely used today.",en:"The head priest climbed the stone steps, went into the main hall, took off his outer robe and placed flowers on the altar. Then, in the wind blowing from upstream, he raised his hand to call his disciples and talked to them about their training. 'That's all for today,' he said.",
-  parts:["お寺の",{w:"上人",r:"しょうにん",x:["うえびと","かみびと","じょうじん"],note:"上人 is a title for a respected Buddhist priest. ショウ is a rare reading of 上."},"は石段を",{w:"上って",r:"のぼって",x:["あがって","うえって","かみって"]},"本堂に",{w:"上がる",r:"あがる",x:["のぼがる","うえがる","じょうがる"]},"と、",{w:"上着",r:"うわぎ",x:["じょうぎ","かみぎ","あげぎ"]},"を脱ぎ、仏壇の",{w:"上",r:"うえ",x:["じょう","うわ","あげ"]},"に花を供えた。そして",{w:"川上",r:"かわかみ",x:["かわじょう","かわあげ","かわのぼ"]},"から吹く風の中で手を",{w:"上げて",r:"あげて",x:["のぼげて","うえげて","じょうげて"]},"弟子たちを呼び、修行の心得を話した。「今日は",{w:"以上",r:"いじょう",x:["いうえ","いかみ","いあげ"]},"だ」"]}
+  parts:["お寺の",{w:"上人",r:"しょうにん",x:["うえびと","かみびと","じょうじん"],note:"上人 is a title for a respected Buddhist priest. ショウ is a rare reading of 上."},"は石段を",{w:"上って",r:"のぼって",x:["あがって","うえって","かみって"]},"本堂に",{w:"上がる",r:"あがる",x:["のぼがる","うえがる","じょうがる"]},"と、",{w:"上着",r:"うわぎ",x:["じょうぎ","かみぎ","あげぎ"]},"を脱ぎ、仏壇の",{w:"上",r:"うえ",x:["じょう","うわ","あげ"]},"に花を供えた。そして",{w:"川上",r:"かわかみ",x:["かわじょう","かわあげ","かわのぼ"]},"から吹く風の中で手を",{w:"上げて",r:"あげて",x:["のぼげて","うえげて","じょうげて"]},"弟子たちを呼び、修行の心得を話した。「今日は",{w:"以上",r:"いじょう",x:["いうえ","いかみ","いあげ"]},"だ」"]},
+ {k:"合",en:"In rehearsals for a play about a battle, the two troupes worried about whether they would get along, but when they tried matching their voices in the choral scene it went surprisingly well, and everyone who had arranged their schedules to be there joined forces and saw it through to the end.",
+  parts:[{w:"合戦",r:"かっせん",x:["がっせん", "ごうせん", "あいせん"]},"の場面を描く舞台の稽古で、二つの劇団は気が",{w:"合う",r:"あう",x:["ごう", "がっ", "あわう"]},"か心配だったが、",{w:"合唱",r:"がっしょう",x:["ごうしょう", "かっしょう", "あいしょう"]},"の場面で声を",{w:"合わして",r:"あわして",x:["ごうして", "がっして", "あいして"]},"みると驚くほどうまくいき、",{w:"都合",r:"つごう",x:["つがっ", "つあい", "とごう"]},"をつけて集まった全員が力を",{w:"合わせて",r:"あわせて",x:["ごうせて", "がっせて", "かっせて"]},"最後までやり遂げた。"]},
+ {k:"食",en:"My brother had been fasting for his health, but he could not resist Mom's cooking and wolfed it down, took a scolding for it, and still happily ate breakfast the next morning.",
+  parts:["健康のために",{w:"断食",r:"だんじき",x:["だんくい", "だんたべ", "たんじき"],note:"ジキ is the rarer on'yomi of 食. Learn it as part of the word 断食."},"をしていた兄は、母の料理につい",{w:"食って",r:"くって",x:["たって", "しょくって", "じきって"],note:"食う is a blunt, casual word for 食べる."},"しまい、小言を",{w:"食らい",r:"くらい",x:["たべらい", "しょくらい", "じきらい"],note:"食らう means to eat, but it is also used for receiving something unpleasant, such as a scolding."},"ながらも、翌朝は笑顔で",{w:"朝食",r:"ちょうしょく",x:["ちょうじき", "あさしょく", "ちょうたべ"]},"を",{w:"食べた",r:"たべた",x:["くべた", "しょくべた", "じきべた"]},"。"]},
 ];
 
 /* ---------- challenge logic: easy = 5 random short sentences, hard = one long sentence ---------- */

@@ -1,15 +1,15 @@
 {
  "/": {
   "d": "2026-12-19",
-  "h": "d1e82a4b5a1589e2c361e4a0ee24c7360d7f37b2"
+  "h": "9019f2e761bcb1849438d4ae22ebc9dc0a7612df"
  },
  "/404.html": {
   "d": "2026-12-19",
-  "h": "b2258bd3a386fe8646971a7b435eb8b9d781bb5b"
+  "h": "0c48657778cfb91c03db5d9b5e858ae7fc8ced2e"
  },
  "/guide/dates/": {
   "d": "2026-12-19",
-  "h": "679d91b666ad668f9998cf91ed3fd1bf91e1a0ba"
+  "h": "e09385f2e78cd5127860b0a1ce6412fb32ca2f47"
  },
  "/guide/rendaku/": {
   "d": "2026-12-19",
@@ -21,82 +21,90 @@
  },
  "/guide/sound-changes/": {
   "d": "2026-12-19",
-  "h": "b0cf6b1ee13a5b12fc2216d443267577e79800f7"
+  "h": "c4b57f4de62dd6dab967ef30d83a765a60d80322"
  },
  "/guide/special-readings/": {
   "d": "2026-12-19",
-  "h": "f7f705d1f12fcd455f452373c2f93d47469b53f3"
+  "h": "ed48ba861eb4dda5e9c19a2484d69dd0388344d0"
  },
  "/guide/which-reading/": {
   "d": "2026-12-19",
-  "h": "0e5939380a4fbe926affd3b99abe4e177399fe26"
+  "h": "ee9d1c6aeb4fd86f934f0bf7eceffcdc2374e7cd"
  },
  "/kanji/bun-part/": {
   "d": "2026-12-19",
-  "h": "0a085990eb72bb636cf2c49d49dcc232119127f4"
+  "h": "cc9088970ed7103d82203e7b721c85ba7018b907"
  },
  "/kanji/dai-big/": {
   "d": "2026-12-19",
-  "h": "2da80a346562fe85d5f81bb77f4010fdafe70f7d"
+  "h": "12b3701ac42a44fb31d7bd93424cc116b590a5cf"
  },
  "/kanji/go-after/": {
   "d": "2026-12-19",
-  "h": "905f23e6e5da00b714146b120b998ac68bebff1c"
+  "h": "e750e45bc691cf70d08d647602c5959d76a07e5f"
+ },
+ "/kanji/gou-fit/": {
+  "d": "2026-12-19",
+  "h": "d8824e78b7e99ca70595baef19adabe9d1a75d01"
  },
  "/kanji/haku-white/": {
   "d": "2026-12-19",
-  "h": "4e7ac14e51f4f2585423d4a2a9bfa8ad55069d4d"
+  "h": "dc6be25173b9c42a0f0255afed40626a5645ad98"
  },
  "/kanji/jin-person/": {
   "d": "2026-12-19",
-  "h": "1552ee12310f73472b8da7b894d91a05c954fb5c"
+  "h": "a0c5154acc66e1cc750711e1fd8edad7d940593b"
  },
  "/kanji/jo-woman/": {
   "d": "2026-12-19",
-  "h": "5516d803c1842d32229897d7b831ed385f97d051"
+  "h": "1be7a22f293ffe756c177b354c3bec1c3765a78a"
  },
  "/kanji/jou-up/": {
   "d": "2026-12-19",
-  "h": "3cbf256fc068156dec1bff331edad06b644de282"
+  "h": "bf202f0ce815d6e0bdebc53e3fa53c27b6587d77"
  },
  "/kanji/juu-heavy/": {
   "d": "2026-12-19",
-  "h": "24fb6d996228e309983b72c32718fead7f5aa4f0"
+  "h": "29c643627b9369cbd6d6845cf5b36a9369b1faab"
  },
  "/kanji/ka-down/": {
   "d": "2026-12-19",
-  "h": "5a3b5d4b57a66322a5fafec54c1c466a1c81b040"
+  "h": "d3b46d22998411ad35d66534c7b4c4a12248ab01"
  },
  "/kanji/kaku-corner/": {
   "d": "2026-12-19",
-  "h": "59544d195eb711949c48f72b6165aba6fe6cab78"
+  "h": "1a98d144bb17fe45cf7437077ae98d56153b342c"
  },
  "/kanji/kou-go/": {
   "d": "2026-12-19",
-  "h": "f5fe6ceba433019716b736cd26b135781a89d014"
+  "h": "a85df0a596df451c331b32856641a0c641da50a4"
  },
  "/kanji/kyou-strong/": {
   "d": "2026-12-19",
-  "h": "da8d5e2e43f10b244bf768d1f2eb57f7f0d64ad8"
+  "h": "e07538a6d2f70797c04fd0e478ea15a8e6100502"
  },
  "/kanji/mei-bright/": {
   "d": "2026-12-19",
-  "h": "3f5f5f01581c139b54971a7910bf43b05164331b"
+  "h": "dca5fcaedadf2ef50fc15d257e0371003782b96c"
  },
  "/kanji/nichi-day/": {
   "d": "2026-12-19",
-  "h": "d88509b68fe072ca2d86189f91c6308c0eacffd6"
+  "h": "bb576f829444c9b797fe4f8bd5613873eac3a713"
  },
  "/kanji/sei-life/": {
   "d": "2026-12-19",
-  "h": "0f375a02e42e5c6a1ab771123453ba3feae3a555"
+  "h": "83d16aa3221e6d0873721b523ea3b63d9fde69d1"
+ },
+ "/kanji/shoku-eat/": {
+  "d": "2026-12-19",
+  "h": "9dcc56a59b8f0a5565b35d237b461219fa4adc71"
  },
  "/privacy/": {
   "d": "2026-12-19",
-  "h": "55d47c8da37398c3a12e8b97c649ccfb122f89ec"
+  "h": "7493c8bc6d8faf956aeaff348f5250b34332dac5"
  },
  "/sources/": {
   "d": "2026-12-19",
-  "h": "e8caddb4345799504b5a0a55df90b2aa3f1d69b1"
+  "h": "a86227632349183093070e30c5efc715eea5ea0b"
  }
 }
