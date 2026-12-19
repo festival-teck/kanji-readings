@@ -9,11 +9,11 @@
  },
  "/guide/counters/": {
   "d": "2026-12-19",
-  "h": "ea40edd674273f0a63ea7e8807b4dd9676656c34"
+  "h": "4539d69af8c58a9a31490546641649e1f68777f2"
  },
  "/guide/dates/": {
   "d": "2026-12-19",
-  "h": "e09385f2e78cd5127860b0a1ce6412fb32ca2f47"
+  "h": "37f056013be7d79e572c60467e8ef068f632db10"
  },
  "/guide/rendaku/": {
   "d": "2026-12-19",
@@ -25,15 +25,15 @@
  },
  "/guide/sound-changes/": {
   "d": "2026-12-19",
-  "h": "c4b57f4de62dd6dab967ef30d83a765a60d80322"
+  "h": "78c836d99c53f4ccd8a3f85773c919cfe3a3ec74"
  },
  "/guide/special-readings/": {
   "d": "2026-12-19",
-  "h": "ed48ba861eb4dda5e9c19a2484d69dd0388344d0"
+  "h": "3c924fa18919a5482e0bc626976af2de0acf95de"
  },
  "/guide/which-reading/": {
   "d": "2026-12-19",
-  "h": "faa99a41a86c200310314d7660ebc8e34acf3fb8"
+  "h": "dfa3adf4f42297b980784ef8d311624ab1c3fb1e"
  },
  "/kanji/bun-part/": {
   "d": "2026-12-19",
@@ -109,6 +109,6 @@
  },
  "/sources/": {
   "d": "2026-12-19",
-  "h": "a86227632349183093070e30c5efc715eea5ea0b"
+  "h": "3699056c46ab8bac740ae4406db9e35f4a1a6654"
  }
 }
